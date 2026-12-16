@@ -98,7 +98,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             // Therefore, disable automatic semicolons when followed by typing
             do {
                 skip(lexer);
-            } while (iswspace(lexer->lookahead));
+            } while (iswspace(lexer->lookahead) || lexer->lookahead == '}' || lexer->lookahead == ',');
             if (lexer->lookahead == ':') {
                 return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
             }
@@ -127,7 +127,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '*':
         case '%':
         case '>':
-        case '<':
         case '=':
         case '?':
         case '^':
@@ -143,11 +142,12 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             }
             break;
 
-            // Don't insert a semicolon before a '[' or '(', unless we're parsing
+            // Don't insert a semicolon before a '[', '(', or '<', unless we're parsing
             // a type. Detect whether we're parsing a type or an expression using
             // the validity of a binary operator token.
         case '(':
         case '[':
+        case '<':
             if (valid_symbols[LOGICAL_OR]) {
                 return false;
             }
@@ -166,9 +166,13 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             skip(lexer);
             return lexer->lookahead != '=';
 
-            // Don't insert a semicolon before `in` or `instanceof`, but do insert one
-            // before an identifier.
+            // Don't insert a semicolon before `in` or `instanceof` in expression
+            // position, but do insert one in type position (e.g. `in?: string[]`)
+            // or before an identifier.
         case 'i':
+            if (!valid_symbols[LOGICAL_OR]) {
+                return true;
+            }
             skip(lexer);
 
             if (lexer->lookahead != 'n') {

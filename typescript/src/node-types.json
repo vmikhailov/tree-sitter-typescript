@@ -56,10 +56,6 @@
         "named": true
       },
       {
-        "type": "using_declaration",
-        "named": true
-      },
-      {
         "type": "variable_declaration",
         "named": true
       }
@@ -1933,10 +1929,6 @@
         "required": false,
         "types": [
           {
-            "type": "default",
-            "named": false
-          },
-          {
             "type": "identifier",
             "named": true
           },
@@ -1950,10 +1942,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "default",
-            "named": false
-          },
           {
             "type": "identifier",
             "named": true
@@ -2149,23 +2137,15 @@
         ]
       },
       "kind": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
-          {
-            "type": "await",
-            "named": false
-          },
           {
             "type": "const",
             "named": false
           },
           {
             "type": "let",
-            "named": false
-          },
-          {
-            "type": "using",
             "named": false
           },
           {
@@ -2899,10 +2879,6 @@
         "multiple": false,
         "required": true,
         "types": [
-          {
-            "type": "default",
-            "named": false
-          },
           {
             "type": "identifier",
             "named": true
@@ -3661,7 +3637,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "identifier",
@@ -4781,6 +4757,10 @@
       "required": false,
       "types": [
         {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
           "type": "string_fragment",
           "named": true
         },
@@ -5287,36 +5267,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "using_declaration",
-    "named": true,
-    "fields": {
-      "kind": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "await",
-            "named": false
-          },
-          {
-            "type": "using",
-            "named": false
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "variable_declarator",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -5897,6 +5847,10 @@
   },
   {
     "type": "of",
+    "named": false
+  },
+  {
+    "type": "out",
     "named": false
   },
   {

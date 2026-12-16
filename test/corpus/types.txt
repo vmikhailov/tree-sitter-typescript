@@ -2214,3 +2214,115 @@ import something from 'foo.css' assert { type: 'css' }
           (property_identifier)
           (string
             (string_fragment)))))))
+
+=========================
+TS 5.0 export type *, variance annotations, ASI in object types, template escapes, reserved tuple labels
+=========================
+
+export type * from './a'
+export type * as Ns from './b'
+class C<const in out T, in U, out V> {}
+type Dual = {
+  (x: number): <A>(self: A) => A
+  <A>(self: A, x: number): A
+  in?: string[]
+  onChange: ({ target: { value }, }: Evt) => void
+}
+type Esc = `a\nb\`${string}`
+type Named = [type: string, readonly?: number]
+
+---
+
+(program
+  (export_statement
+    (string
+      (string_fragment)))
+  (export_statement
+    (namespace_export
+      (identifier))
+    (string
+      (string_fragment)))
+  (class_declaration
+    (type_identifier)
+    (type_parameters
+      (type_parameter
+        (type_identifier))
+      (type_parameter
+        (type_identifier))
+      (type_parameter
+        (type_identifier)))
+    (class_body))
+  (type_alias_declaration
+    (type_identifier)
+    (object_type
+      (call_signature
+        (formal_parameters
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (type_annotation
+          (function_type
+            (type_parameters
+              (type_parameter
+                (type_identifier)))
+            (formal_parameters
+              (required_parameter
+                (identifier)
+                (type_annotation
+                  (type_identifier))))
+            (type_identifier))))
+      (call_signature
+        (type_parameters
+          (type_parameter
+            (type_identifier)))
+        (formal_parameters
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (type_identifier)))
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (type_annotation
+          (type_identifier)))
+      (property_signature
+        (property_identifier)
+        (type_annotation
+          (array_type
+            (predefined_type))))
+      (property_signature
+        (property_identifier)
+        (type_annotation
+          (function_type
+            (formal_parameters
+              (required_parameter
+                (object_pattern
+                  (pair_pattern
+                    (property_identifier)
+                    (object_pattern
+                      (shorthand_property_identifier_pattern))))
+                (type_annotation
+                  (type_identifier))))
+            (predefined_type))))))
+  (type_alias_declaration
+    (type_identifier)
+    (template_literal_type
+      (string_fragment)
+      (escape_sequence)
+      (string_fragment)
+      (escape_sequence)
+      (template_type
+        (predefined_type))))
+  (type_alias_declaration
+    (type_identifier)
+    (tuple_type
+      (required_parameter
+        (identifier)
+        (type_annotation
+          (predefined_type)))
+      (optional_parameter
+        (identifier)
+        (type_annotation
+          (predefined_type))))))
